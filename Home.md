@@ -1,6 +1,6 @@
 ## Preparing
 
-Make sure you are including jQuery or Prototype.
+Make sure you are including jQuery.
 
 ## Install
 
