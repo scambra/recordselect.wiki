@@ -70,6 +70,34 @@ class ActionsController < ApplicationController
   end
 ```
 
+If the param needs to be handled dynamically, the following column override can be added to the helper:
+
+```ruby
+module ParentsHelper
+  def parent_user_form_column(record, options)
+    column = active_scaffold_config.columns[:user]
+    is_admin = current_user.admin? #example dynamic condition
+    ui_options = {params: {admin_param: is_admin}}
+    active_scaffold_input_record_select(column, options, ui_options: ui_options)
+  end
+end
+```
+
+Afterwards, the query can be changed in the controller:
+```ruby
+class UsersController < ApplicationController
+
+
+  def record_select_model
+   if params[:admin_param] == true 
+      query = super.where(condition: true)
+    else
+      query = super
+    end
+    query
+  end
+```
+
 IF you are using a parameter in RS options, so RS filters the returned results, that param needs to be permitted in a helper, otherwise changing RS mode, typing or paginating won't keep the param. The super and concat is do address that you could be adding permitted params in multiple helpers, and do not want to overwrite.
 
 ```ruby
